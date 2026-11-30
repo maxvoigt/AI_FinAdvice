@@ -21,6 +21,7 @@ SESSION_CONFIGS = [
 
 ROOMS = [
     dict(name='clientsS', display_name='Clients pilot (Prolific)'),
+    dict(name='clientsSurvey', display_name='Clients (Sago)'),
 ]
 
 # if you set a property in SESSION_CONFIG_DEFAULTS, it will be inherited by all configs
