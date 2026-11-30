@@ -312,6 +312,10 @@ class Slot(ExtraModel):
     adv_w_d2 = models.LongStringField()
     adv_factors_d1 = models.LongStringField()
     adv_factors_d2 = models.LongStringField()
+    adv_w_d1_fr = models.LongStringField()
+    adv_w_d2_fr = models.LongStringField()
+    adv_factors_d1_fr = models.LongStringField()
+    adv_factors_d2_fr = models.LongStringField()
     n_active = models.IntegerField()            # live reservations + completions
     n_released = models.IntegerField()          # how often this slot was freed after a dropout
 
@@ -335,8 +339,9 @@ def load_slots(pool):
             cell=r.cell, arm=int(r.arm), source=r.source, perm_rank=int(r.perm_rank), assetOrder=r.assetOrder,
             opt1_prices=r.opt1_prices, opt2_prices=r.opt2_prices, opt3_prices=r.opt3_prices,
             opt4_prices=r.opt4_prices, opt5_prices=r.opt5_prices,
-            adv_w_d1=r.adv_w_d1, adv_w_d2=r.adv_w_d2,
-            adv_factors_d1=r.adv_factors_d1, adv_factors_d2=r.adv_factors_d2,
+            adv_w_d1=r.adv_w_d1, adv_w_d2=r.adv_w_d2, adv_factors_d1=r.adv_factors_d1, adv_factors_d2=r.adv_factors_d2,
+            adv_w_d1_fr=r.adv_w_d1_fr, adv_w_d2_fr=r.adv_w_d2_fr,
+            adv_factors_d1_fr=r.adv_factors_d1_fr, adv_factors_d2_fr=r.adv_factors_d2_fr,
             n_active=0, n_released=0,
         )
 
@@ -390,10 +395,14 @@ def assign_slot(player):
     participant.investmentOption3Prices = {'p1': slot.opt3_prices}
     participant.investmentOption4Prices = {'p1': slot.opt4_prices}
     participant.investmentOption5Prices = {'p1': slot.opt5_prices}
-    participant.advice_d1 = json.loads(slot.adv_w_d1) if slot.adv_w_d1 else []
-    participant.advice_d2 = json.loads(slot.adv_w_d2) if slot.adv_w_d2 else []
-    participant.adviceFactors_d1 = json.loads(slot.adv_factors_d1) if slot.adv_factors_d1 else []
-    participant.adviceFactors_d2 = json.loads(slot.adv_factors_d2) if slot.adv_factors_d2 else []
+
+    fr = '_fr' if participant.lang == 'fr' and slot.arm == 3 else ''   # AI fallback in the client's language
+    w1, w2 = getattr(slot, 'adv_w_d1' + fr), getattr(slot, 'adv_w_d2' + fr)
+    f1, f2 = getattr(slot, 'adv_factors_d1' + fr), getattr(slot, 'adv_factors_d2' + fr)
+    participant.advice_d1 = json.loads(w1) if w1 else []
+    participant.advice_d2 = json.loads(w2) if w2 else []
+    participant.adviceFactors_d1 = json.loads(f1) if f1 else []
+    participant.adviceFactors_d2 = json.loads(f2) if f2 else []
 
     player.slot_id = slot.slot_id                # also in the player table for the normal export
     player.block_id = slot.block_id

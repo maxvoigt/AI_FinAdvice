@@ -283,7 +283,7 @@ def get_reason_options(player):
 
 ### FACTORS SHOWN WITH THE ADVICE
 ## Keys as in client_slots.csv (adv_factors_*); fixed display order, identical in all advice arms.
-SHOWN_FACTORS = ['risk', 'age', 'gender', 'divers', 'payoffs', 'skew', 'prices', 'experience', 'other']
+SHOWN_FACTORS = ['risk', 'age', 'gender', 'divers', 'payoffs', 'skew', 'prices', 'experience', 'ai', 'other']
 
 FACTOR_LABELS = {
     'en': {
@@ -295,6 +295,7 @@ FACTOR_LABELS = {
         'skew': "Whether an option offers rare large or frequent small gains",
         'prices': "Recent price movements",
         'experience': "Professional experience or intuition",
+        'ai': "ChatGPT's recommendation",
     },
     'fr': {
         'risk': "Votre tolérance au risque financier",
@@ -305,6 +306,7 @@ FACTOR_LABELS = {
         'skew': "Le fait qu'une option offre des gains importants mais rares, ou des gains modestes mais fréquents",
         'prices': "Les variations récentes des prix",
         'experience': "L'expérience professionnelle ou l'intuition",
+         'ai': "La recommandation de ChatGPT",
     },
 }
 
@@ -1039,15 +1041,6 @@ def get_max_price(player, thisClient):
 
 ### FUNCTIONS FOR ATTENTION CHECK ###
 
-def _normalize_attention_text(text: str) -> str:
-    """Normalize attention-check text for comparison."""
-    if text is None:
-        return ""
-    # Lowercase, strip, collapse all whitespace to single spaces
-    text = text.lower().strip()
-    text = re.sub(r"\s+", " ", text)
-    return text
-
 
 def _levenshtein(a: str, b: str) -> int:
     """Simple Levenshtein distance implementation."""
@@ -1068,19 +1061,6 @@ def _levenshtein(a: str, b: str) -> int:
             curr_row.append(min(insert_cost, delete_cost, replace_cost))
         prev_row = curr_row
     return prev_row[-1]
-
-
-def check_attention_answer(text: str, max_distance: int = 2) -> bool:
-    """
-    Check if the attention-check answer is sufficiently close to
-    the target phrase, allowing for a small error margin.
-    """
-    target = "i read the explanation"
-    normalized_answer = _normalize_attention_text(text)
-    distance = _levenshtein(normalized_answer, target)
-    return distance <= max_distance
-
-
 
 ### FUNCTIONS FOR PORTFOLIO CALCULATIONS ###
 

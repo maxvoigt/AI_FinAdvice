@@ -16,13 +16,23 @@
                     <p>Please click the button below to be redirected to Prolific for the payment.</p>
                     <a class="btn btn-primary" href="{{ completion_url }}">Redirect to Prolific</a>
                 {% else %}
-                    <p>Please click the button below to be redirected to SAGO for the payment.</p>
+                    <p>
+                        For confidentiality reasons, we cannot send you the payment ourselves. 
+                        Please click the button below to continue to Sago, the survey company that will handle both. 
+                        Sago will receive the amount of your payment and, once you enter it, your email address. 
+                        We will not have access to your personal information.
+                    </p>
                     <a class="btn btn-primary" href="{{ completion_url }}">Redirect to SAGO</a>
                 {% endif %}
 
             {% elif lang == 'fr' %}
             <p>Votre richesse finale dans la tâche d’investissement est de <b>{{ finalWealthTxt }}</b>. Ainsi, votre bonus est de <b>{{ bonusTxt }}</b>.</p>
-            <p>Veuillez cliquer sur le bouton ci-dessous pour être redirigé(e) vers Sago pour le paiement.</p>
+            <p>
+                Pour des raisons de confidentialité, nous ne pouvons pas vous verser le paiement directement. 
+                Veuillez cliquer sur le bouton ci-dessous pour être redirigé(e) vers Sago, la société de sondage qui se chargera des deux. 
+                Sago recevra le montant de votre paiement ainsi que votre adresse courriel, une fois que vous l’aurez saisie. 
+                Nous n’aurons pas accès à vos renseignements personnels.
+            </p>
             <a class="btn btn-primary" href="{{ completion_url }}">Terminer sur Sago</a>
         {% endif %}
     </div>

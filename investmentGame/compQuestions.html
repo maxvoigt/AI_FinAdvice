@@ -229,28 +229,20 @@
         }
     }
 
+    function secondsText(n) {
+        if (js_vars.lang == 'fr') return n + (n <= 1 ? ' seconde' : ' secondes');
+        return n + (n == 1 ? ' second' : ' seconds');
+    }
+
     function blockPage(seconds = 3) {
         $('#staticBackdrop').modal('show');
 
         let remaining = seconds;
-        $('#countdown').text(remaining + ' seconds');
+        $('#countdown').text(secondsText(remaining));
 
         const interval = setInterval(() => {
             remaining--;
-            if (remaining == 1) {
-                if (js_vars.lang == 'en') {
-                    $('#countdown').text(remaining + ' second');
-                } else {
-                    $('#countdown').text(remaining + ' seconde');
-                }
-            } else {
-                if (js_vars.lang == 'en') {
-                    $('#countdown').text(remaining + ' seconds');
-                } else {
-                    $('#countdown').text(remaining + ' secondes');
-                }
-            }
-
+            $('#countdown').text(secondsText(remaining));
             if (remaining < 1) {
                 clearInterval(interval);
                 $('#staticBackdrop').modal('hide');
