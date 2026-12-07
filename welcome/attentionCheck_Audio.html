@@ -24,11 +24,11 @@
             {% endif %}
         </p>
 
-        <div class="d-flex align-items-center justify-content-center" style="gap: 40px;">
-            <div>
-                <audio src="{{ static audio_file }}" controls></audio>
+        <div class="d-flex flex-column flex-md-row align-items-center justify-content-center" style="gap: 20px;">
+            <div style="width:100%; max-width:320px;">
+                <audio src="{{ static audio_file }}" controls style="width:100%;"></audio>
             </div>
-            <div style="min-width:220px;">
+            <div style="width:100%; max-width:320px;">
                 {% formfields %}
             </div>
         </div>
