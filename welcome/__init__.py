@@ -217,7 +217,7 @@ class attentionCheck_Audio(Page):
 
     @staticmethod
     def before_next_page(player, timeout_happened):
-        player.attention_audio = (_norm_word(audio_solution(player)) == _norm_word(player.answer_audio))
+        player.attention_audio = check_audio_answer(player.answer_audio, audio_solution(player))
         player.all_attention_checks = bool(player.attention_fruit and player.attention_her and player.attention_audio)
 
 class attentionCheck_Results(Page):
@@ -247,6 +247,12 @@ import unicodedata
 def _norm_word(s):
     s = unicodedata.normalize('NFKD', (s or '').strip().upper())
     return ''.join(c for c in s if not unicodedata.combining(c))
+
+def check_audio_answer(answer, solution, max_distance=1):
+    # Same approach as investmentGame.check_attention_answer: accept small typos.
+    # max_distance=1 because the audio words are short (4–11 letters).
+    from investmentGame import _levenshtein
+    return _levenshtein(_norm_word(answer), _norm_word(solution)) <= max_distance
 
 def audio_solution(player):
     return AUDIO_FR[player.audio_file] if player.participant.lang == 'fr' else player.audio_file

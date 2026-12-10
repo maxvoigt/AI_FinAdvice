@@ -439,6 +439,7 @@ class atnQuest(Page):
     @staticmethod
     def live_method(player, answerText):
         is_correct = check_attention_answer(answerText, player.participant.lang)
+        player.attention_check = answerText
         player.attention_check_done = True
         player.attention_check_correct = is_correct
 
