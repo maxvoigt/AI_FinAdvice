@@ -1,6 +1,7 @@
 from otree.api import *
 import requests
 from urllib.parse import urlparse, parse_qs
+import json
 
 doc = """
 Your app description
@@ -38,10 +39,10 @@ class LanguageSelection(Page):
 
     @staticmethod
     def is_displayed(player):
-        ## Syntax: https://surveys.sago.com/survey/selfserve/1a7f/2605112?state=419e8e99-da70-447a-b860-ac18989d10d6
-        playerState = extract_state(player.participant.label)
-        player.participant.url_state = playerState or 'genericURL'
-        player.participantID = playerState
+        ## Syntax: 2605112?state=2633cc67-dff3-49c1-8b71-ada10dda2cb7_uuid=gardmwbgkzx6j84v_4
+        playerState = extract_state_uuid(player.participant.label)
+        player.participant.url_state = json.dumps(playerState)
+        player.participantID = playerState['state'] or 'genericURL'
         if player.session.config.get('recruiter') == 'prolific':
             player.participant.lang = 'en'
             return False
@@ -60,9 +61,10 @@ page_sequence = [LanguageSelection]
 
 
 ### Helper function
-def extract_state(label):
-    """Return the value of ?state=... from a URL label, or the label itself if it has none."""
+def extract_state_uuid(label):
+    """Return {'state': ..., 'uuid': ...} from a URL label. Without ?state=..., state is the label itself; without uuid=..., uuid is None."""
     if not label:
-        return None
-    qs = parse_qs(urlparse(label).query)
-    return qs.get('state', [label])[0]
+        return {'state': None, 'uuid': None}
+    # The uuid is appended with '_' instead of '&', so parse_qs would read it as part of state
+    qs = parse_qs(urlparse(label.replace('_uuid=', '&uuid=')).query)
+    return {'state': qs.get('state', [label])[0], 'uuid': qs.get('uuid', [None])[0]}
