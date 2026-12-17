@@ -335,7 +335,7 @@ class finalPage(Page):
         bonus = wealth / player.session.config['clientExchangeRate']
         lang = player.participant.lang
 
-        redirect_url = f'https://surveys.sago.com/survey/selfserve/1a7f/2605112?state={player.participant.label}&lang={lang}&payment={bonus:.2f}'
+        redirect_url = f'https://surveys.sago.com/survey/selfserve/1a7f/2605112?state={player.participant.url_state}&lang={lang}&payment={bonus:.2f}'
         return {
             'finalWealth': wealth, 'bonus': bonus,
             'finalWealthTxt': money(wealth, lang), 'bonusTxt': money(bonus, lang),

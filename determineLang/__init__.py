@@ -1,6 +1,6 @@
 from otree.api import *
 import requests
-
+from urllib.parse import urlparse, parse_qs
 
 doc = """
 Your app description
@@ -38,8 +38,10 @@ class LanguageSelection(Page):
 
     @staticmethod
     def is_displayed(player):
-        player.participant.url_state = player.participant.label or 'genericURL'
-        player.participantID = player.participant.label
+        ## Syntax: https://surveys.sago.com/survey/selfserve/1a7f/2605112?state=419e8e99-da70-447a-b860-ac18989d10d6
+        playerState = extract_state(player.participant.label)
+        player.participant.url_state = playerState or 'genericURL'
+        player.participantID = playerState
         if player.session.config.get('recruiter') == 'prolific':
             player.participant.lang = 'en'
             return False
@@ -55,3 +57,12 @@ class LanguageSelection(Page):
         
 
 page_sequence = [LanguageSelection]
+
+
+### Helper function
+def extract_state(label):
+    """Return the value of ?state=... from a URL label, or the label itself if it has none."""
+    if not label:
+        return None
+    qs = parse_qs(urlparse(label).query)
+    return qs.get('state', [label])[0]
