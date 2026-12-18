@@ -341,6 +341,10 @@ class finalPage(Page):
         uuid = urlIDs['uuid'] or 'none'
 
         redirect_url = f'https://surveys.sago.com/survey/selfserve/1a7f/2605112?state={state}&uuid={uuid}&lang={lang}&payment={bonus:.2f}'
+
+        # Log the exact link sent back to Sago inside the existing url_state JSON (no new DB column)
+        urlIDs['redirect_url'] = redirect_url
+        player.participant.url_state = json.dumps(urlIDs)
         return {
             'finalWealth': wealth, 'bonus': bonus,
             'finalWealthTxt': money(wealth, lang), 'bonusTxt': money(bonus, lang),
